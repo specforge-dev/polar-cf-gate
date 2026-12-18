@@ -2,7 +2,16 @@
 
 Zero-dependency **Cloudflare Workers** middleware for **Polar.sh** Standard Webhooks verification and signed 7-day offline Pro license tokens (used by VS Code & Chrome extensions).
 
-Need the full D1 SaaS boilerplate (users, sessions, subscriptions, landing page, CI)? Check out **SpecForge EdgeKit** at https://specforge.dev/#pricing.
+- **Web Diff Studio (Zero Upload):** https://specforge.dev
+- **VS Code Marketplace:** https://marketplace.visualstudio.com/items?itemName=specforge.specforge-openapi-diff
+- **Open VSX (Cursor / Windsurf / VSCodium):** https://open-vsx.org/extension/specforge/specforge-openapi-diff
+- **SpecForge EdgeKit (Full D1 + Polar SaaS Boilerplate):** https://specforge.dev/#pricing
+
+## Install
+
+```bash
+npm install polar-cf-gate
+```
 
 ## 10-Line Worker Drop-In
 
@@ -20,3 +29,13 @@ export default {
   }
 };
 ```
+
+## Local Development
+
+```bash
+npm test
+```
+
+## License
+
+MIT © 2026 SpecForge

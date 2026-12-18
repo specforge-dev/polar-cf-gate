@@ -4,7 +4,7 @@ import {
   createLicenseGate,
   signStandardWebhook,
   verifyStandardWebhook
-} from '../src/index.ts';
+} from '../dist/index.js';
 
 test('verifyStandardWebhook accepts valid signatures and rejects tampering/stale timestamps', async () => {
   const secret = 'whsec_' + btoa('polar-gate-secret-123456');
@@ -46,7 +46,7 @@ test('createLicenseGate handles CORS preflight, validates keys, and verifies off
     graceDays: 7,
     now: () => nowMs,
     fetchFn: async (_url, init) => {
-      const parsed = JSON.parse(String(init?.body)) as { key: string };
+      const parsed = JSON.parse(String(init?.body));
       if (parsed.key === 'GOOD-KEY') {
         return new Response(JSON.stringify({ status: 'granted' }), { status: 200 });
       }
@@ -65,7 +65,7 @@ test('createLicenseGate handles CORS preflight, validates keys, and verifies off
     })
   );
   assert.equal(okRes.status, 200);
-  const okData = (await okRes.json()) as { valid: boolean; offlineToken: string };
+  const okData = await okRes.json();
   assert.equal(okData.valid, true);
 
   const verified = await gate.verifyOfflineToken(okData.offlineToken, nowMs + 1000);

@@ -4,15 +4,29 @@
   "description": "Zero-dependency Cloudflare Workers middleware for Polar.sh Standard Webhooks verification and 7-day offline Pro license tokens.",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
   },
   "scripts": {
-    "test": "node --test test/polar-cf-gate.test.ts"
+    "test": "node --test test/polar-cf-gate.test.mjs"
   },
   "homepage": "https://specforge.dev",
   "repository": {
     "type": "git",
-    "url": "https://github.com/specforge-dev/specforge-studio"
+    "url": "https://github.com/specforge-dev/polar-cf-gate.git"
+  },
+  "bugs": {
+    "url": "https://github.com/specforge-dev/polar-cf-gate/issues"
   },
   "keywords": [
     "polar",
