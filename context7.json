@@ -1,0 +1,20 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Polar CF Gate",
+  "description": "Zero-dependency MIT Cloudflare Workers library for Polar.sh Standard Webhooks verification and signed 7-day offline Pro license grace tokens.",
+  "excludeFolders": [
+    "node_modules",
+    "dist",
+    ".git"
+  ],
+  "excludeFiles": [
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "rules": [
+    "Decode whsec_<base64> Polar webhook secrets from base64 (stripping the whsec_ prefix) before importing into Web Crypto crypto.subtle HMAC-SHA256.",
+    "Verify the signed payload format ${webhook-id}.${webhook-timestamp}.${rawBody} against webhook-signature v1,<base64> with a 300-second replay window.",
+    "Persist webhook-id in Cloudflare D1 with UNIQUE(event_id) using INSERT OR IGNORE for atomic idempotency.",
+    "Use signed offline grace tokens (e.g., 7 days) so IDE/CLI extensions continue working cleanly during transient network blips."
+  ]
+}
